@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Payment</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background-color: #f9f9f9;
+      margin: 0;
+      padding: 40px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .container {
+      background: white;
+      padding: 30px;
+      border-radius: 12px;
+      max-width: 600px;
+      width: 100%;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    }
+
+    h2 {
+      margin-bottom: 20px;
+      color: #333;
+      text-align: center;
+    }
+
+    .address-short {
+      background-color: #f1f1ff;
+      padding: 15px;
+      border-left: 5px solid #a78bfa;
+      border-radius: 8px;
+      margin-bottom: 30px;
+      color: #444;
+      font-size: 16px;
+    }
+
+    .payment-option {
+      margin-bottom: 20px;
+    }
+
+    label {
+      display: block;
+      font-weight: 500;
+      margin-bottom: 6px;
+    }
+
+    input[type="text"],
+    input[type="number"] {
+      width: 100%;
+      padding: 10px;
+      margin-bottom: 14px;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      font-size: 15px;
+    }
+
+    .pay-btn {
+      background-color: #a78bfa;
+      color: white;
+      padding: 12px;
+      border: none;
+      border-radius: 8px;
+      font-size: 16px;
+      cursor: pointer;
+      width: 100%;
+      transition: background-color 0.2s ease;
+    }
+
+    .pay-btn:hover {
+      background-color: #9370db;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2>Payment Details</h2>
+
+    <div class="address-short" id="address-short">
+      Loading address...
+    </div>
+
+    <div class="payment-option">
+      <label for="cardNumber">Card Number</label>
+      <input type="text" id="cardNumber" placeholder="xxxx-xxxx-xxxx-xxxx">
+
+      <label for="expiry">Expiry Date</label>
+      <input type="text" id="expiry" placeholder="MM/YY">
+
+      <label for="cvv">CVV</label>
+      <input type="number" id="cvv" placeholder="123">
+    </div>
+
+    <div class="payment-option">
+      <label for="upi">UPI ID</label>
+      <input type="text" id="upi" placeholder="yourname@upi">
+    </div>
+
+    <div class="payment-option">
+      <label><input type="radio" name="payment" value="cod" checked> Cash on Delivery</label>
+    </div>
+
+    <button class="pay-btn">Complete Payment</button>
+  </div>
+
+  <script>
+    // Load and display address
+    const data = JSON.parse(localStorage.getItem("deliveryData"));
+    if (data) {
+      const shortAddr = `${data.fullName}, ${data.city} - ${data.zip}`;
+      document.getElementById("address-short").innerText = shortAddr;
+    } else {
+      document.getElementById("address-short").innerText = "No delivery address found.";
+    }
+  </script>
+</body>
+</html>

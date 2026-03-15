@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Categories</title>
+  <header class="top-bar">
+  <div class="top-bar-content">
+    <h1>FreshMART</h1>
+    <nav>
+      <ul class="nav-links">
+        <li><a href="z1.html">Home</a></li>
+        <li><a href="cart.html">Cart</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+  <style>
+    .top-bar {
+  background-color: #6a5acd; /* Slate blue */
+  color: white;
+  padding: 10px 20px;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+}
+
+.top-bar-content {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  max-width: 1200px;
+  margin: auto;
+}
+
+.top-bar h1 {
+  margin: 0;
+  font-size: 24px;
+}
+
+.nav-links {
+  list-style: none;
+  display: flex;
+  gap: 20px;
+  margin: 0;
+  padding: 0;
+}
+
+.nav-links li a {
+  text-decoration: none;
+  color: white;
+  font-weight: bold;
+  transition: color 0.3s;
+}
+
+.nav-links li a:hover {
+  color: #ffd700; /* Gold on hover */
+}
+
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: Arial, sans-serif;
+      background-color: #f5f0ff; /* Very light purple */
+      color: #000;
+
+    }
+
+    .carousel-container {
+      width: 100%;
+      overflow: hidden;
+      position: relative;
+      padding: 30px 0;
+    }
+
+    .carousel-track {
+      display: flex;
+      transition: transform 0.5s ease-in-out;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+
+    .result-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  padding: 10px;
+  width: 180px;
+  height: 300px; /* fixed height for uniformity */
+  background-color: #fff;
+  color: #000;
+  text-align: center;
+}
+
+.result-card img {
+  width: 100%;
+  height: 120px; /* uniform image height */
+  object-fit: cover;
+  border-radius: 6px;
+  margin-bottom: 10px;
+}
+
+
+    .result-card:hover {
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+      transform: translateY(-5px);
+      cursor: pointer;
+    }
+
+
+    .add-cart-button {
+  margin-top: 10px;
+  padding: 6px 12px;
+  background-color: #4CAF50;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.add-cart-button:hover {
+  background-color: #45a049;
+}
+
+
+    .nav-button {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      background-color: #444;
+      color: white;
+      border: none;
+      padding: 10px;
+      border-radius: 50%;
+      cursor: pointer;
+      z-index: 10;
+    }
+
+    .prev-btn {
+      left: 10px;
+    }
+
+    .next-btn {
+      right: 10px;
+    }
+
+    .nav-button:hover {
+      background-color: #666;
+    }
+
+    @media (max-width: 1200px) {
+      .result-card {
+        width: 160px;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .result-card {
+        width: 45%;
+      }
+
+      .carousel-track {
+        gap: 10px;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .result-card {
+        width: 90%;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div id="categoriesContainer">
+    <!-- Vegetable Carousel -->
+    <div class="carousel-section">
+      <h2 style="text-align:center;">Vegetables</h2>
+      <div class="carousel-container">
+        <button class="nav-button prev-btn" data-category="vegetables">&#10094;</button>
+        <div class="carousel-track" id="vegetablesTrack"></div>
+        <button class="nav-button next-btn" data-category="vegetables">&#10095;</button>
+      </div>
+    </div>
+
+    <!-- Fruits Carousel -->
+    <div class="carousel-section">
+      <h2 style="text-align:center;">Fruits</h2>
+      <div class="carousel-container">
+        <button class="nav-button prev-btn" data-category="fruits">&#10094;</button>
+        <div class="carousel-track" id="fruitsTrack"></div>
+        <button class="nav-button next-btn" data-category="fruits">&#10095;</button>
+      </div>
+    </div>
+
+    <!-- Leafy Vegetables Carousel -->
+    <div class="carousel-section">
+      <h2 style="text-align:center;">Leafy Vegetables</h2>
+      <div class="carousel-container">
+        <button class="nav-button prev-btn" data-category="leafy">&#10094;</button>
+        <div class="carousel-track" id="leafyTrack"></div>
+        <button class="nav-button next-btn" data-category="leafy">&#10095;</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const data = {
+      vegetables: [
+        { name: "Tomatoes", image: "tomatoes.jpg", price: "₹30/kg" },
+        { name: "Onions", image: "onions.jpg", price: "₹20/kg" },
+        { name: "Carrots", image: "carrot.jpg", price: "₹25/kg" },
+        { name: "Cucumber", image: "kira.jpg", price: "₹49/500g" },
+        { name: "Potatoes", image: "potato.jpg", price: "₹71/kg" },
+        { name: "Cauliflower", image: "cauliflower.jpg", price: "₹68/500g" },
+        { name: "Green Chilli", image: "chilli.jpg", price: "₹35/100g" }
+      ],
+      fruits: [
+        { name: "Bananas", image: "Bananas.jpg", price: "₹40/dozen" },
+        { name: "Grapes", image: "grapes.jpg", price: "₹78/250g" },
+        { name: "Muskmelon", image: "muskmelon.jpg", price: "₹71/500g" },
+        { name: "Watermelon", image: "watermelon.jpg", price: "₹118/3kg" },
+        { name: "Apples", image: "apple.jpg", price: "₹234/dozen" },
+        { name: "Guava", image: "guava.jpg", price: "₹140/dozen" },
+        { name: "Oranges", image: "orange.jpg", price: "₹161/dozen" },
+        { name: "Sapota", image: "sapota.jpg", price: "₹49/250g" }
+      ],
+      leafy: [
+        { name: "Corriander", image: "corriander.jpg", price: "₹26/100g" },
+        { name: "Fenugreek(Methi)", image: "methi.jpg", price: "₹51/200g" },
+        { name: "Mint", image: "mint.jpg", price: "₹19/100g" },
+        { name: "Thotakura", image: "thotakura.jpg", price: "₹42/200g" },
+        { name: "Curry Leaves", image: "cleaves.jpg", price: "₹25/50g" },
+        { name: "Spinach Malabar", image: "sm.jpg", price: "₹32/250g" },
+        { name: "Spring Onion", image: "so.jpg", price: "₹52/250g" },
+        { name: "Gongura Leaves", image: "gleaves.jpg", price: "₹41/250g" },
+        { name: "Drumstick Leaves", image: "dleaves.jpg", price: "₹35/50g" }
+      ]
+    };
+
+    const itemsPerView = 6;
+    const state = {
+      vegetables: 0,
+      fruits: 0,
+      leafy: 0
+    };
+
+    function renderItems(category) {
+      const track = document.getElementById(`${category}Track`);
+      const categoryItems = data[category];
+      const startIndex = state[category];
+
+      track.innerHTML = "";
+
+      for (let i = 0; i < itemsPerView; i++) {
+        const itemIndex = (startIndex + i) % categoryItems.length;
+        const item = categoryItems[itemIndex];
+
+        const card = document.createElement("div");
+        card.className = "result-card";
+        card.innerHTML = `
+          <img src="${item.image}" alt="${item.name}" />
+          <h4>${item.name}</h4>
+          <p>${item.price}</p>
+          <button class="add-cart-button" onclick="addToCart('${item.name}', '${item.price}')">Add to Cart</button>
+        `;
+        track.appendChild(card);
+      }
+    }
+
+    function nextSlide(category) {
+      state[category] += itemsPerView;
+      const length = data[category].length;
+      if (state[category] >= length) state[category] = 0;
+      renderItems(category);
+    }
+
+    function prevSlide(category) {
+      state[category] -= itemsPerView;
+      const length = data[category].length;
+      if (state[category] < 0) state[category] = length - (length % itemsPerView || itemsPerView);
+      renderItems(category);
+    }
+
+    function addToCart(name, price) {
+      const cart = JSON.parse(localStorage.getItem("cart")) || [];
+      cart.push({ name, price });
+      localStorage.setItem("cart", JSON.stringify(cart));
+      alert(`${name} has been added to the cart at ${price}`);
+    }
+
+    document.querySelectorAll('.next-btn').forEach(btn => {
+      btn.addEventListener('click', () => nextSlide(btn.dataset.category));
+    });
+
+    document.querySelectorAll('.prev-btn').forEach(btn => {
+      btn.addEventListener('click', () => prevSlide(btn.dataset.category));
+    });
+
+    // Initial rendering
+    ['vegetables', 'fruits', 'leafy'].forEach(cat => renderItems(cat));
+
+    // Auto-slide every 6s
+    setInterval(() => {
+      ['vegetables', 'fruits', 'leafy'].forEach(cat => nextSlide(cat));
+    }, 3000);
+  </script>
+</body>
+
+</html>

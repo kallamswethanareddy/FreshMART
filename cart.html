@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Your Shopping Cart</title>
+  <header class="top-bar">
+  <div class="top-bar-content">
+    <h1>FreshMart</h1>
+    <nav>
+      <ul class="nav-links">
+        <li><a href="z1.html">Home</a></li>
+        <li><a href="categories.html">Categories</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+  <style>
+    .top-bar {
+  width: 100%;
+  background-color: #a78bfa;
+  color: white;
+  padding: 10px 20px;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+}
+
+.top-bar-content {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.top-bar h1 {
+  margin: 0;
+  font-size: 24px;
+}
+
+.nav-links {
+  list-style: none;
+  display: flex;
+  gap: 20px;
+  padding: 0;
+  margin: 0;
+}
+
+.nav-links li a {
+  color: white;
+  text-decoration: none;
+  font-weight: 500;
+  font-size: 16px;
+}
+
+.nav-links li a:hover {
+  text-decoration: underline;
+}
+
+    body {
+      background-color: #f9f9f9;
+      color: #333;
+      font-family: 'Segoe UI', sans-serif;
+      padding: 40px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    h2 {
+      margin-bottom: 30px;
+      color: #444;
+    }
+
+    table {
+      width: 90%;
+      max-width: 800px;
+      border-collapse: collapse;
+      background-color: #fff;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.06);
+      border-radius: 10px;
+      overflow: hidden;
+    }
+
+    th, td {
+      padding: 16px;
+      text-align: center;
+    }
+
+    thead {
+      background-color: #e6e6fa;
+    }
+
+    th {
+      color: #666;
+      font-size: 17px;
+      font-weight: 600;
+    }
+
+    td {
+      border-top: 1px solid #eee;
+    }
+
+    .quantity-controls {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .quantity-controls button {
+      background-color: #d6bbfb;
+      border: none;
+      color: #333;
+      font-size: 16px;
+      padding: 6px 10px;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: background-color 0.2s ease;
+    }
+
+    .quantity-controls button:hover {
+      background-color: #c8a7f7;
+    }
+
+    .remove-btn {
+      background-color: #f28b82;
+      border: none;
+      color: #fff;
+      padding: 6px 12px;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+
+    .remove-btn:hover {
+      background-color: #e66a64;
+    }
+
+    .total {
+      margin-top: 20px;
+      font-size: 20px;
+      font-weight: bold;
+      text-align: right;
+      width: 90%;
+      max-width: 800px;
+      padding-top: 15px;
+      color: #444;
+    }
+
+    .checkout-btn {
+      margin-top: 30px;
+      padding: 12px 24px;
+      font-size: 16px;
+      background-color: #a78bfa;
+      color: white;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: background-color 0.2s ease;
+    }
+
+    .checkout-btn:hover {
+      background-color: #9370db;
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+    .pass-info {
+  margin-top: 10px;
+  font-size: 16px;
+  color: #4caf50;
+  font-weight: 500;
+  text-align: right;
+  width: 90%;
+  max-width: 800px;
+}
+
+  </style>
+</head>
+<body>
+  <h2>Your Shopping Cart</h2>
+  <table>
+    <thead>
+      <tr>
+        <th>Item</th>
+        <th>Quantity</th>
+        <th>Price</th>
+        <th>Subtotal</th>
+        <th></th>
+      </tr>
+    </thead>
+    <tbody id="cart-table-body"></tbody>
+  </table>
+  <div class="total" id="total-bill"></div>
+<div class="pass-info" id="pass-info"></div>
+<a href="delivery.html" class="checkout-btn">Proceed to Checkout</a>
+
+
+
+  <script>
+    let cart = JSON.parse(localStorage.getItem("cart")) || [];
+    cart = cart.map(item => ({ ...item, quantity: item.quantity || 1 }));
+
+    const cartTable = document.getElementById("cart-table-body");
+    const totalBill = document.getElementById("total-bill");
+
+    function updateCart() {
+      localStorage.setItem("cart", JSON.stringify(cart));
+      renderCart();
+    }
+
+    function renderCart() {
+      cartTable.innerHTML = "";
+      let total = 0;
+
+      if (cart.length === 0) {
+        cartTable.innerHTML = '<tr><td colspan="5">Your cart is empty.</td></tr>';
+        totalBill.innerText = "";
+        return;
+      }
+
+      cart.forEach((item, index) => {
+        const match = item.price.match(/₹(\d+)/);
+        const unitPrice = match ? parseInt(match[1]) : 0;
+        const subtotal = unitPrice * item.quantity;
+        total += subtotal;
+
+        const row = document.createElement("tr");
+        row.innerHTML = `
+          <td>${item.name}</td>
+          <td>
+            <div class="quantity-controls">
+              <button onclick="changeQuantity(${index}, -1)">−</button>
+              <span>${item.quantity}</span>
+              <button onclick="changeQuantity(${index}, 1)">+</button>
+            </div>
+          </td>
+          <td>₹${unitPrice.toFixed(2)}</td>
+          <td>₹${subtotal.toFixed(2)}</td>
+          <td><button class="remove-btn" onclick="removeItem(${index})">Remove</button></td>
+        `;
+        cartTable.appendChild(row);
+      });
+
+      totalBill.innerText = `Total: ₹${total.toFixed(2)}`;
+
+const passInfo = document.getElementById("pass-info");
+if (total >= 99) {
+  passInfo.innerText = "✅ Free Delivery Unlocked with PASS!";
+} else {
+  const remaining = 99 - total;
+  passInfo.innerText = `🛒 Add items worth ₹${remaining.toFixed(2)} more to unlock Free Delivery with PASS.`;
+}
+
+    }
+
+    function changeQuantity(index, delta) {
+      cart[index].quantity += delta;
+      if (cart[index].quantity <= 0) {
+        cart.splice(index, 1);
+      }
+      updateCart();
+    }
+
+    function removeItem(index) {
+      cart.splice(index, 1);
+      updateCart();
+    }
+
+    renderCart();
+  </script>
+</body>
+</html>

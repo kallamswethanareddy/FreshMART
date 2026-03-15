@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Delivery Details</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background-color: #f9f9f9;
+      margin: 0;
+      padding: 0;
+    }
+
+    .container {
+      max-width: 600px;
+      margin: 50px auto;
+      background: #fff;
+      padding: 40px;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    }
+
+    h2 {
+      text-align: center;
+      color: #333;
+      margin-bottom: 30px;
+    }
+
+    form {
+      display: flex;
+      flex-direction: column;
+    }
+
+    label {
+      font-weight: 500;
+      margin-bottom: 8px;
+      color: #555;
+    }
+
+    input, select, textarea {
+      padding: 10px;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      margin-bottom: 20px;
+      font-size: 15px;
+      outline: none;
+      transition: border-color 0.2s ease;
+    }
+
+    input:focus, textarea:focus, select:focus {
+      border-color: #a78bfa;
+    }
+
+    .submit-btn {
+      background-color: #a78bfa;
+      color: white;
+      padding: 12px;
+      border: none;
+      border-radius: 8px;
+      font-size: 16px;
+      cursor: pointer;
+      transition: background-color 0.2s ease;
+    }
+
+    .submit-btn:hover {
+      background-color: #9370db;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2>Delivery Destination Details</h2>
+    <form action="Confirmation.html" method="POST">
+      <label for="fullName">Full Name</label>
+      <input type="text" id="fullName" name="fullName" required />
+
+      <label for="phone">Phone Number</label>
+      <input type="tel" id="phone" name="phone" pattern="[0-9]{10}" required placeholder="e.g. 9876543210" />
+
+      <label for="email">Email Address</label>
+      <input type="email" id="email" name="email" required />
+
+      <label for="address">Street Address</label>
+      <textarea id="address" name="address" rows="3" required></textarea>
+
+      <label for="landmark">Landmark</label>
+      <input type="text" id="landmark" name="landmark" />
+
+      <label for="city">City</label>
+      <input type="text" id="city" name="city" required />
+
+      <label for="state">State</label>
+      <input type="text" id="state" name="state" required />
+
+      <label for="zip">PIN Code</label>
+      <input type="text" id="zip" name="zip" pattern="[0-9]{6}" required placeholder="6-digit PIN" />
+
+      <label for="country">Country</label>
+      <select id="country" name="country" required>
+        <option value="">--Select Country--</option>
+        <option value="India">India</option>
+        <option value="USA">USA</option>
+        <option value="UK">UK</option>
+        <option value="Other">Other</option>
+      </select>
+      <a href="payment.html" style="text-decoration: none;">
+  <button type="button" class="submit-btn">Confirm Delivery Address</button>
+</a>
+
+    </form>
+  </div>
+</body>
+<script>
+  const form = document.querySelector("form");
+  form.addEventListener("submit", function () {
+    const deliveryData = {
+      fullName: document.getElementById("fullName").value,
+      city: document.getElementById("city").value,
+      zip: document.getElementById("zip").value,
+      address: document.getElementById("address").value,
+    };
+    localStorage.setItem("deliveryData", JSON.stringify(deliveryData));
+  });
+</script>
+
+</html>
